@@ -49,7 +49,7 @@ import ScautDB
 
 After that, we'll have to open the database;
 ```python
-db = ScautDB.DataBase('MyDB.db')
+db = ScautDB.Database('MyDB.db')
 ```
 
 Once we're done with that, we'll have to get the table;
@@ -67,4 +67,72 @@ The `insert` function takes one argument; A dictionary containing the fields tha
 Each key-value pair in the dictionary corresponds to a field, where the key corresponds to the name of the field, and the value will be assigned to said field.
 
 Any fields that are left empty will be assigned to their default values.   
-If a default value hasn't been set, field's value will be null.
+If a default value hasn't been set, the field's value will be Null.
+# Retrieving rows:
+First, import ScautDB;
+```python
+import ScautDB
+```
+
+Then, get the database;
+```python
+db = ScautDB.Database('MyDB.py')
+```
+
+After that, get the table;
+```python
+table = db['people']
+```
+
+Now, get the row by it's `rowid`;
+```python
+row = table[1]
+```
+We just retrieved the row with rowid; 1.
+
+And then we'll print the row's fields;
+```python
+print(row['name']);
+print(row['age']);
+```
+This probably speaks for itself, on the first line, we're printing the field; `name`, and on the second line; `age`
+# Deleting rows
+Import ScautDB;
+```python
+import ScautDB
+```
+
+Now, get the database;
+```python
+db = ScautDB.Database('MyDB.db')
+```
+
+Then, get the table;
+```python
+table = db['people']
+```
+
+After that, get the row you want to delete;
+```python
+row = table[1]
+```
+
+Now we can delete the row;
+```python
+row.delete()
+```
+We've just deleted a row!
+# Oneliners
+You can actually simplify a lot of this code;
+## Inserting rows;
+```python
+row = db[table].insert(values)
+```
+## Getting fields;
+```python
+value = db[table][rowid][column]
+```
+## Deleting fields;
+```python
+db[table][rowid].delete()
+```
