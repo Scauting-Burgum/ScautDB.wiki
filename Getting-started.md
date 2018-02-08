@@ -35,5 +35,9 @@ The first element contains the name of the column, for example; 'age'.
 
 The second element contains the datatype, for example; 'INTEGER' ([Click here for a list of datatypes](https://www.sqlite.org/datatype3.html))
 
-The third element is optional, it contains the default value of the column, for example; ```0```.   
-This means that, if no value is provided, the value will be ```0```.
+The third element is optional, it contains the default value of the column, for example; `0`.   
+This means that, if no value is provided, the value will be `0`.
+
+So, now we've created a table called `people`, containing two columns;   
+One column is called `name` and has a datatype; `TEXT`.   
+The other column is called `age` and has a datatype; `INTEGER`. It also has a default value of `0`
