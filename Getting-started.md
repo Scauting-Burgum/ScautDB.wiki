@@ -22,4 +22,18 @@ In this case, ScautDB actually creates a new file with that name, because it doe
 
 Alright, we've created a database, now we'll create a table;
 ```python
-table = 
+table = db.create_table('people', [('name', 'TEXT'), ('age', 'INTEGER', 0)])
+```
+Okay, this might seem a bit complicated, but I'll run you through it.
+
+The first argument that we pass to the ```create_table``` method is the name of table, in this case it's 'people'.
+
+The second argument is an array of tuples, which requires a slightly longer explanation.   
+The tuple has to consist of two or three elements.
+
+The first element contains the name of the column, for example; 'age'.
+
+The second element contains the datatype, for example; 'INTEGER' ([Click here for a list of datatypes](https://www.sqlite.org/datatype3.html))
+
+The third element is optional, it contains the default value of the column, for example; ```0```.   
+This means that, if no value is provided, the value will be ```0```.
