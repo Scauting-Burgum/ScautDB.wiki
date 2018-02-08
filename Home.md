@@ -5,6 +5,6 @@ It allows you to implement database persistence in your code, without actually w
 # Why use ScautDB?
 ScautDB is way lighter and requires way less overhead than it's more established counterparts.
 # When should I use ScautDB?
-* If you don't plan on using all features of SQL
+* If you don't plan on using all features of SQLite
 * If you don't want to write too much overhead
 * If you want to keep your code as Pythonic as possible
