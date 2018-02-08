@@ -41,3 +41,30 @@ This means that, if no value is provided, the value will be `0`.
 So, now we've created a table called `people`, containing two columns;   
 One column is called `name` and has a datatype; `TEXT`.   
 The other column is called `age` and has a datatype; `INTEGER`. It also has a default value of `0`
+# Inserting rows
+First, we'll have to import ScautDB;
+```python
+import ScautDB
+```
+
+After that, we'll have to open the database;
+```python
+db = ScautDB.DataBase('MyDB.db')
+```
+
+Once we're done with that, we'll have to get the table;
+```python
+table = db['people']
+```
+
+Now we can insert a row;
+```python
+row = table.insert({'name':'Albert', 'age':13})
+```
+We just used the `insert` function to insert a row into `table`.
+
+The `insert` function takes one argument; A dictionary containing the fields that you want to assign to.  
+Each key-value pair in the dictionary corresponds to a field, where the key corresponds to the name of the field, and the value will be assigned to said field.
+
+Any fields that are left empty will be assigned to their default values.   
+If a default value hasn't been set, field's value will be null.
