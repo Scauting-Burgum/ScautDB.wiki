@@ -153,7 +153,7 @@ print([table.name for table in db.__iter__()])
 ```
 ## `__eq__`
 This method checks if the database is equal to another `database`-object.
-**In most circumstances, you should use the `==`-operation. (See examples)**
+**In most circumstances, you should use the `==`-operator. (See examples)**
 ### Arguments
 #### `other`
 The object to compare to the database, may be an object of any type.
@@ -164,4 +164,13 @@ A boolean value, `True` if the provided object is equal to the database, otherwi
 # Import ScautDB
 import ScautDB
 
-# Get a database
+# Get two databases
+db = ScautDB.Database('MyDB.db')
+db2 = ScautDB.Database('MyOtherDB.db')
+
+# RECOMMENDED: Using the =-operator
+print(db == db2) # Should print False
+
+# NOT RECOMMENDED: Using the __eq__-method
+print(db.__eq__(db2)) # Should print False
+```
