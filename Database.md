@@ -4,7 +4,8 @@ The `Database` represents a SQLite database, it is at the core of ScautDB.
 This is the constructor for the `Database` class.
 ### Arguments
 #### `filename`
-A string corresponding to the filename of the database.
+A string corresponding to the filename of the database.   
+**If the database-file does not exist yet, it will be created automatically when an action is performed on the database.**
 ### Returns
 A `Database` object.
 ### Examples
@@ -69,18 +70,26 @@ A boolean value, `True` if the provided table exists in the database, `False` if
 import ScautDB
 
 # Get two databases
-db = Database('MyDB.db')
-db2 = Database('MyOtherDB.db')
+db = ScautDB.Database('MyDB.db')
+db2 = ScautDB.Database('MyOtherDB.db')
 
 # Create a table in each database
-table = db.create_table('People', [('name', 'TEXT'), ('age', 'INTEGER', 0)])
-table2 = db2.create_table('Contacts', [('name', 'TEXT'), ('phone', 'TEXT')])
+table = db.create_table('people', [('name', 'TEXT'), ('age', 'INTEGER', 0)])
+table2 = db2.create_table('people', [('name', 'TEXT'), ('age', 'INTEGER', 0)])
 
+# RECOMMENDED: Using the in-keyword.
 print(table in db) # Should print True
 print(table in db2) # Should print False
 
 print(table2 in db) # Should print False
 print(table2 in db2) # Should print True
+
+# NOT RECOMMENDED: Using the __contains__-method
+print(db.__contains__(table)) # Should print 1
+print(db2.__contains__(table)) # Should print False
+
+print(db.__contains__(table2)) # Should print False
+print(db2.__contains__(table2)) # Should print 1
 ```
 ## `__getitem__`
 This method retrieves the table with the provided name.   
@@ -94,3 +103,18 @@ A `Table` object.
 A `KeyError`, if there is no table with a matching name.
 ### Examples
 ```python
+# Import ScautDB
+import ScautDB
+
+# Get a database
+db = ScautDB.Database('MyDB.db')
+
+# Create a table
+db.create_table('people', [('name', 'TEXT'), ('age', 'INTEGER', 0)])
+
+# RECOMMENDED: Get the table using the square-bracket notation
+table = db['people']
+
+# NOT RECOMMENDED: Get the table using the __getitem__ method
+table = db.__getitem__('people')
+```
