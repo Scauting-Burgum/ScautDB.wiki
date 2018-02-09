@@ -13,4 +13,9 @@ This method creates a new table in the database, it returns the table that has b
 It takes two arguments, `name` and `columns`, the `name` argument corresponds to the name of the table you want to create.
 
 The second argument; `columns` should be a list of tuples, with each tuple corresponding to a column.   
-T
+Each tuple can have two or three elements.   
+The first element should contain a string that corresponds to the name of the column.   
+The second element should contain a string that corresponds to the datatype of the column.  
+The third, and optional, element corresponds to the default value for the column, it may contain any datatype.
+
+For more information on using `create_table` see the [[Getting Started|Getting-Started]] page.
