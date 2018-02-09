@@ -43,3 +43,25 @@ A `Table` object.
 # The second column is called "age", has the datatype "INTEGER", and has the default value; 0.
 table = db.create_table('People', [('name', 'TEXT'), ('age', 'INTEGER', 0)])
 ```
+## `__contains__`
+This method can be used to check if a database contains a specific table.
+### Arguments
+#### `table`
+An object of the class; `Table`.
+### Returns
+A boolean value, `True` if the provided table exists in the database, `False` if not.   
+**Under normal circumstances, you should use the `in` keyword, instead of this method.**
+### Examples
+```python
+db = Database('MyDB.db')
+db2 = Database('MyOtherDB.db')
+
+table = db.create_table('People', [('name', 'TEXT'), ('age', 'INTEGER', 0)])
+table2 = db2.create_table('Contacts', [('name', 'TEXT'), ('phone', 'TEXT')])
+
+print(table in db) # Should print True
+print(table in db2) # Should print False
+
+print(table2 in db) # Should print False
+print(table2 in db2) # Should print True
+```
