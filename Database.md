@@ -183,7 +183,7 @@ This method checks if another object is not equal to the database.
 #### `other`
 The object to be compared to the database, can be any type.
 ### Returns
-A boolean value, `True` if the object is not equal to the database, `False` otherwise.
+A boolean value, `True` if the object is not equal to the database, otherwise `False`.
 ### Examples
 ```python
 # Import ScautDB
@@ -200,3 +200,4 @@ print(db != db2) # Should print True
 # NOT RECOMMENDED: Using the __ne__-method
 print(db.__ne__(db)) # Should print False
 print(db.__ne__(db2)) # Should print True
+```
