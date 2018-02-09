@@ -1,10 +1,10 @@
 The `Table`-class corresponds to a table in an SQLite-database.
 # Methods
 ## `__init__`
-This is the constructor for the `Table`-class.
+This is the constructor for the `Table`-class.   
 **This method does not create a new table in a database, to do so, use the `create_table`-method on the database.**
 
-**In most circumstances, you should use the `create_table`-method on the database
+**In most circumstances, you should use the `create_table`-method, or the square bracket-notation on a database.**
 ### Arguments
 #### `database`
 A `Database`-object corresponding to the database which contains the table.
@@ -26,3 +26,28 @@ table = db['people']
 
 # NOT RECOMMENDED: Getting a table using the constructor
 table = Table(db, 'people')
+```
+## `__contains__`
+Checks if the table contains the provided object.   
+**Under most circumstances, you should use the `in`-notation, instead of this method. (See examples)**
+### Arguments
+#### `row`
+The object for which to check if the table contains it.
+### Returns
+A boolean value, `True` if the table contains the object, otherwise `False`.
+### Examples
+```python
+# Import ScautDB
+import ScautDB
+
+# Get a database
+db = ScautDB.Database('MyDB.db')
+
+# Create two tables
+table1 = db.create_table('people', [('name', 'TEXT'), ('age', 'INTEGER', 0)])
+table2 = db.create_table('companies', [('name', 'TEXT'), ('address', 'TEXT')])
+
+# Add some rows to these tables
+table1.insert({'name':'Albert', 'age':13})
+table2.insert({'name':'Generic INC', 'address':'Generic City, Boring Street 42'})
+```
