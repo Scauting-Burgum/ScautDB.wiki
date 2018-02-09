@@ -201,3 +201,8 @@ print(db != db2) # Should print True
 print(db.__ne__(db)) # Should print False
 print(db.__ne__(db2)) # Should print True
 ```
+# Properties
+## `tables`
+A read-only property that returns a list with all tables in the database.   
+### Contains
+A `list`-object containing `Table`-objects.
