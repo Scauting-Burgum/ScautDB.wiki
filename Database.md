@@ -44,8 +44,10 @@ The third element is optional, it contains the default value for the column.
 A `Table` object.
 ### Examples
 ```python
+# Import ScautDB
 import ScautDB
 
+# Get a database called "MyDB.db"
 db = ScautDB.Database('MyDB.db')
 
 # Create a table called "people" containing two columns.
@@ -54,20 +56,23 @@ db = ScautDB.Database('MyDB.db')
 table = db.create_table('People', [('name', 'TEXT'), ('age', 'INTEGER', 0)])
 ```
 ## `__contains__`
-This method can be used to check if a database contains a specific table.
+This method can be used to check if a database contains a specific table.   
+**Under normal circumstances, you should use the `in` keyword, instead of this method. (See examples)**
 ### Arguments
 #### `table`
 An object of the class; `Table`.
 ### Returns
 A boolean value, `True` if the provided table exists in the database, `False` if not.   
-**Under normal circumstances, you should use the `in` keyword, instead of this method.**
 ### Examples
 ```python
+# Import ScautDB
 import ScautDB
 
+# Get two databases
 db = Database('MyDB.db')
 db2 = Database('MyOtherDB.db')
 
+# Create a table in each database
 table = db.create_table('People', [('name', 'TEXT'), ('age', 'INTEGER', 0)])
 table2 = db2.create_table('Contacts', [('name', 'TEXT'), ('phone', 'TEXT')])
 
@@ -78,8 +83,8 @@ print(table2 in db) # Should print False
 print(table2 in db2) # Should print True
 ```
 ## `__getitem__`
-This method retrieves the table with the provided name.
-**Under normal circumstances, you should use the square-bracket notation instead of this method.**
+This method retrieves the table with the provided name.   
+**Under normal circumstances, you should use the square-bracket notation instead of this method. (See examples)**
 ### Arguments
 #### `key`
 A string, corresponding to the name of the table you want to retrieve.
