@@ -118,3 +118,35 @@ table = db['people']
 # NOT RECOMMENDED: Get the table using the __getitem__ method
 table = db.__getitem__('people')
 ```
+## `__iter__`
+This method returns an iterator that can be used to iterate over the tables in the database.
+**In general, you shouldn't need this method. (See examples)**
+### Returns
+A `list_iterator`-object.
+### Examples
+```python
+# Import ScautDB
+import ScautDB
+
+# Get a database
+db = ScautDB.Database('MyDB.db')
+
+# Create a few tables
+db.create_table('people', [('name', 'TEXT'), ('age', 'INTEGER', 0)])
+db.create_table('companies', [('name', 'TEXT'), ('address', 'TEXT')])
+
+# RECOMMENDED: Leaving the __iter__-method out
+# Print the name of each table
+for table in db:
+    print(table.name)
+
+# Print a list containing the name of each table
+print([table.name for table in db])
+
+# NOT RECOMMENDED: Leaving the __iter__-method in
+# Print the name of each table
+for table in db.__iter__():
+    print(table.name)
+
+# Print a list containing the name of each table
+print([table.name for table in db.__iter__()])
