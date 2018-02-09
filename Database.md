@@ -9,7 +9,9 @@ A string corresponding to the filename of the database.
 A `Database` object.
 ### Examples
 ```python
-db = Database('MyDB.db')
+import ScautDB
+
+db = ScautDB.Database('MyDB.db')
 ```
 ## `get_connection`
 This method is used to get an SQLite-connection to the database.
@@ -17,6 +19,10 @@ This method is used to get an SQLite-connection to the database.
 A `Connection` from SQLite.
 ### Examples
 ```python
+import ScautDB
+
+db = ScautDB.Database('MyDB.db')
+
 connection = db.get_connection()
 ```
 ## `create_table`
@@ -38,6 +44,10 @@ The third element is optional, it contains the default value for the column.
 A `Table` object.
 ### Examples
 ```python
+import ScautDB
+
+db = ScautDB.Database('MyDB.db')
+
 # Create a table called "people" containing two columns.
 # The first column is called "name" and has the datatype "TEXT".
 # The second column is called "age", has the datatype "INTEGER", and has the default value; 0.
@@ -53,6 +63,8 @@ A boolean value, `True` if the provided table exists in the database, `False` if
 **Under normal circumstances, you should use the `in` keyword, instead of this method.**
 ### Examples
 ```python
+import ScautDB
+
 db = Database('MyDB.db')
 db2 = Database('MyOtherDB.db')
 
@@ -65,3 +77,15 @@ print(table in db2) # Should print False
 print(table2 in db) # Should print False
 print(table2 in db2) # Should print True
 ```
+## `__getitem__`
+This method retrieves the table with the provided name.
+**Under normal circumstances, you should use the square-bracket notation instead of this method.**
+### Arguments
+#### `key`
+A string, corresponding to the name of the table you want to retrieve.
+### Returns
+A `Table` object.
+### Throws
+A `KeyError`, if there is no table with a matching name.
+### Examples
+```python
