@@ -122,6 +122,59 @@ Now we can delete the row;
 row.delete()
 ```
 We've just deleted a row!
+# Iteration
+Many classes in ScautDB are iterable, let's see how!
+
+**Note**   
+The code in this segment contains for-loops, this means it has to be written in a file, not in the console!
+
+First, we'll have to import ScautDB;
+```python
+import ScautDB
+```
+
+After that, we'll get ourselves a database;
+```python
+db = ScautDB.Database('MyDB.db')
+```
+
+Now, we'll use a for-loop to print the names of each table;
+```python
+for table in db:
+    print(table.name)
+```
+If you run the code you just wrote, you should get the following;
+```
+people
+```
+You just printed the name every table in the database!
+
+Let's try printing all the rows in each table, just replace the line `print(table.name)` with the following code;
+```python
+for row in table:
+    print(row)
+```
+Just run that code, as you see, it doesn't provide us with much information, to get more information, we'll try printing the fields, just replace the line `print(row)` with the following code;
+```python
+for field in row:
+    print(field)
+```
+If you run this code, you should get a result like this;
+```
+Albert
+13
+```
+Now that is more like it, by now, your code should look like this;
+```python
+import ScautDB
+
+db = ScautDB.Database('MyDB.db')
+
+for table in db:
+    for row in table:
+        for field in row:
+            print field
+```
 # Oneliners
 You can actually simplify a lot of this code;
 ## Inserting rows;
