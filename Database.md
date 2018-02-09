@@ -150,3 +150,18 @@ for table in db.__iter__():
 
 # Print a list containing the name of each table
 print([table.name for table in db.__iter__()])
+```
+## `__eq__`
+This method checks if the database is equal to another `database`-object.
+**In most circumstances, you should use the `==`-operation. (See examples)**
+### Arguments
+#### `other`
+The object to compare to the database, may be an object of any type.
+### Returns
+A boolean value, `True` if the provided object is equal to the database, otherwise `False`.
+### Examples
+```python
+# Import ScautDB
+import ScautDB
+
+# Get a database
