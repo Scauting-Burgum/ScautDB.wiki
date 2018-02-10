@@ -178,3 +178,29 @@ print(row1 != row2) # Should print True
 # NOT RECOMMENDED: Using the __ne__-method
 print(row1.__ne__(row1)) # Should print False
 print(row1.__ne__(row2)) # Should print True
+```
+## `delete`
+This method permanently deletes the row from it's table.
+### Examples
+```python
+# Import ScautDB
+import ScautDB
+
+# Get a database
+db = ScautDB.Database('MyDB.db')
+
+# Create a table
+table = db.create_table('people', [('name', 'TEXT'), ('age', 'INTEGER', 0)])
+
+# Add a row
+row1 = table.insert({'name':'Albert', 'age':13})
+row2 = table.insert({'name':'Joran', 'age':13})
+
+# Print a list containing every row in the table
+print(table.rows) # Should contain 2 elements
+
+# Delete a row
+row2.delete()
+
+# Print another list containing every row in the table
+print(table.rows) # Should contain 1 element
