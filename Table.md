@@ -175,3 +175,29 @@ print(people_table != company_table) # Should print True
 print(people_table.__ne__(people_table)) # Should print False
 print(people_table.__ne__(company_table)) # Should print True
 ```
+## `insert`
+This method is used to add rows to the database.
+### Arguments
+#### `dictionary`
+A `dict`-object, where each key-value pair corresponds to a field in the row that you want to insert.   
+If a value isn't provided for a field, the default value will be used, if that hasn't been set, `NULL` will be used.
+### Returns
+A `Row`-object.
+### Examples
+```python
+# Import ScautDB
+import ScautDB
+
+# Get a database
+db = ScautDB.Database('MyDB.db')
+
+# Create a table
+table = db.create_table('companies', [('name', 'TEXT'), ('address', 'TEXT', 'Nowhere, Void street -1')])
+
+# Insert a row
+row = db['companies'].insert({'name':'Generic INC.'})
+
+# Print the row's fields
+print(row['name']) # Should print: Generic INC.
+print(row['address']) # Should print: Nowhere, Void street -1
+```
