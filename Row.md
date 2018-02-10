@@ -88,3 +88,32 @@ print(row['name']) # Should print: 'Albert'
 # NOT RECOMMENDED: Getting the value of a field using the __getitem__-method
 print(row.__getitem__('name')) # Should print: 'Albert'
 ```
+## `__iter__`
+This method can be used to get an iterator that iterates over each field in the row.   
+**In general, you shouldn't use this method. (See examples)**
+### Returns
+A `list_iterator`-object.
+### Examples
+```python
+# Import ScautDB
+import ScautDB
+
+# Get a database
+db = ScautDB.Database('MyDB.db')
+
+# Create a table
+table = db.create_table('people', [('name', 'TEXT'), ('age', 'INTEGER', 0)])
+
+# Add a row
+row = table.insert({'name':'Albert', 'age':13})
+
+# RECOMMENDED: Leaving the __iter__-method out
+# Print the value of each field in the row
+for field in row:
+    print(field)
+
+# NOT RECOMMENDED: Leaving the __iter__-method in
+# Print the value of each field in the row
+for field in row.__iter__():
+    print(field)
+```
