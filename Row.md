@@ -30,3 +30,33 @@ row = table[1]
 # NOT RECOMMENDED: Getting a row using the constructor
 row = ScautDB.Row(table, 1)
 ```
+## `__setitem__`
+This method can be used to set a specific field in the row.   
+**In general, you should use the square bracket-notation. (See examples)**
+### Arguments
+#### `key`
+A string that corresponds to the name of the field you want to set.
+#### `value`
+An object that corresponds to the new value of the field, can be any type.
+### Throws
+A `KeyError`, if no field is found with said name.
+### Examples
+```python
+# Import ScautDB
+import ScautDB
+
+# Get a database
+db = ScautDB.Database('MyDB.db')
+
+# Create a table
+table = db.create_table('people', [('name', 'TEXT'), ('age', 'INTEGER', 0)])
+
+# Add a row
+row = table.insert({'name':'Albert', 'age':13})
+
+# RECOMMENDED: Setting the value of a field using the square bracket-notation
+row['name'] = 'Joran'
+
+# NOT RECOMMENDED: Setting the value of a field using the __setitem__-method
+row.__setitem__('name', 'Joran')
+```
