@@ -137,7 +137,7 @@ db = ScautDB.Database('MyDB.db')
 
 # Create two tables
 people_table = db.create_table('people', [('name', 'TEXT'), ('age', 'INTEGER', 0)])
-company_table = db.create_table('companies', [('name', 'TEXT'), ('address', 'TEXT', 'Nowhere, void street, -1')])
+company_table = db.create_table('companies', [('name', 'TEXT'), ('address', 'TEXT', 'Nowhere, void street -1')])
 
 # RECOMMENDED: Using the ==-operator
 print(people_table == people_table) # Should print True
@@ -146,4 +146,32 @@ print(people_table == company_table) # Should print False
 # NOT RECOMMENDED: Using the __eq__-method
 print(people_table.__eq__(people_table)) # Should print True
 print(people_table.__eq__(company_table)) # Should print False
+```
+## `__ne__`
+Checks if the table is not equal to another object.   
+**In general, you should use the `!=`-operator. (See examples)**
+### Arguments
+#### `other`
+The object to compare with the table, may be of any type.
+### Returns
+A boolean value, `True` if the table is not equal to the provided object, otherwise `False`.
+### Examples
+```python
+# Import ScautDB
+import ScautDB
+
+# Get a database
+db = ScautDB.Database('MyDB.db')
+
+# Create two tables
+people_table = db.create_table('people', [('name', 'TEXT'), ('age', 'INTEGER', 0)])
+company_table = db.create_table('companies', [('name', 'TEXT'), ('address', 'TEXT', 'Nowhere, Void street -1')])
+
+# RECOMMENDED: Using the !=-operator
+print(people_table != people_table) # Should print False
+print(people_table != company_table) # Should print True
+
+# NOT RECOMMENDED: Using the __ne__-method
+print(people_table.__ne__(people_table)) # Should print False
+print(people_table.__ne__(company_table)) # Should print True
 ```
