@@ -144,6 +144,6 @@ print(people_table == people_table) # Should print True
 print(people_table == company_table) # Should print False
 
 # NOT RECOMMENDED: Using the __eq__-method
-print(people_table.__eq__(people_table) # Should print True
-print(people_table.__eq__(company_table) # Should print False
+print(people_table.__eq__(people_table)) # Should print True
+print(people_table.__eq__(company_table)) # Should print False
 ```
