@@ -148,3 +148,33 @@ print(row1 == row2) # Should print False
 print(row1.__eq__(row1)) # Should print True
 print(row1.__eq__(row2)) # Should print False
 ```
+## `__ne__`
+This method checks if the row is not equal to another object.
+**In general, you should use the `!=`-operator. (See examples)
+### Arguments
+#### `other`
+The object that you want to compare to the row, can be any type.
+### Returns
+A boolean value, `True` if the provided object is not equal to the row, otherwise `False`.
+### Examples
+```
+# Import ScautDB
+import ScautDB
+
+# Get a database
+db = ScautDB.Database('MyDB.db')
+
+# Create a table
+table = db.create_table('people', [('name', 'TEXT'), ('age', 'INTEGER', 0)])
+
+# Add a row
+row1 = table.insert({'name':'Albert', 'age':13})
+row2 = table.insert({'name':'Joran', 'age':13})
+
+# RECOMMENDED: Using the ==-operator
+print(row1 != row1) # Should print False
+print(row1 != row2) # Should print True
+
+# NOT RECOMMENDED: Using the __eq__-method
+print(row1.__ne__(row1) # Should print False
+print(row1.__ne__(row2) # Should print True
