@@ -119,7 +119,7 @@ table = db['people']
 table = db.__getitem__('people')
 ```
 ## `__iter__`
-This method returns an iterator that can be used to iterate over the tables in the database.
+This method returns an iterator that can be used to iterate over the tables in the database.   
 **In general, you shouldn't need this method. (See examples)**
 ### Returns
 A `list_iterator`-object.
