@@ -60,3 +60,31 @@ row['name'] = 'Joran'
 # NOT RECOMMENDED: Setting the value of a field using the __setitem__-method
 row.__setitem__('name', 'Joran')
 ```
+## `__getitem__`
+This method can be used to retrieve the value of a specific field in the row.   
+**In general, you should use the square bracket-notation. (See examples)**
+### Arguments
+#### `key`
+A string specifying the name of the field you want to retrieve.
+### Returns
+The value of the field, can be of any type.
+### Examples
+```python
+# Import ScautDB
+import ScautDB
+
+# Get a database
+db = ScautDB.Database('MyDB.db')
+
+# Create a table
+table = db.create_table('people', [('name', 'TEXT'), ('age', 'INTEGER', 0)])
+
+# Add a row
+row = table.insert({'name':'Albert', 'age':13})
+
+# RECOMMENDED: Getting the value of a field using the square bracket-notation
+print(row['name']) # Should print: 'Albert'
+
+# NOT RECOMMENDED: Getting the value of a field using the __getitem__-method
+print(row.__getitem__('name')) # Should print: 'Albert'
+```
