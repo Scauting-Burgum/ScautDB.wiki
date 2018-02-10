@@ -87,3 +87,35 @@ for row in table.__iter__():
 # Print a list containing all names in the table
 print([row['name'] for row in table.__iter__()])
 ```
+## `__getitem__`
+Gets a row with a specific `rowid` from the database.   
+**Under normal circumstances, you should use the square bracket-notation. (See examples)**
+### Arguments
+#### `id`
+An `int` corresponding to the `rowid` of the row you want to retrieve.
+### Returns
+A `Row`-object.
+### Throws
+A `KeyError` if the table doesn't contain a row with the provided `rowid`.
+### Examples
+```python
+# Import ScautDB
+import ScautDB
+
+# Get a database
+db = ScautDB.Database('MyDB.db')
+
+# Create a table
+table = db.create_table('people', [('name', 'TEXT'), ('age', 'INTEGER', 0)])
+
+# Add a row
+table.insert({'name':'Albert', 'age':13})
+
+# RECOMMENDED: Using the square bracket-notation
+# Print the name of the person we just added
+print(table[1]['name'])
+
+# NOT RECOMMENDED: Using the __getitem__-method
+# Print the name of the person we just added
+print(table.__getitem__(1)['name'])
+```
