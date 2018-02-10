@@ -117,3 +117,34 @@ for field in row:
 for field in row.__iter__():
     print(field)
 ```
+## `__eq__`
+Checks if the row is equal to another object.   
+**In general, you should use the `==`-operator. (See examples)**
+### Arguments
+#### `other`
+The object that you want to compare to the row.
+### Returns
+A boolean value, `True` if the row is equal to the provided object, otherwise `False`.
+### Examples
+```python
+# Import ScautDB
+import ScautDB
+
+# Get a database
+db = ScautDB.Database('MyDB.db')
+
+# Create a table
+table = db.create_table('people', [('name', 'TEXT'), ('age', 'INTEGER', 0)])
+
+# Add a row
+row1 = table.insert({'name':'Albert', 'age':13})
+row2 = table.insert({'name':'Joran', 'age':13})
+
+# RECOMMENDED: Using the ==-operator
+print(row1 == row1) # Should print True
+print(row1 == row2) # Should print False
+
+# NOT RECOMMENDED: Using the __eq__-method
+print(row1.__eq__(row1)) # Should print True
+print(row1.__eq__(row2)) # Should print False
+```
