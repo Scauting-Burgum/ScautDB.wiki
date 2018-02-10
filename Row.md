@@ -204,3 +204,4 @@ row2.delete()
 
 # Print another list containing every row in the table
 print(table.rows) # Should contain 1 element
+```
