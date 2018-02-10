@@ -51,3 +51,39 @@ table2 = db.create_table('companies', [('name', 'TEXT'), ('address', 'TEXT')])
 table1.insert({'name':'Albert', 'age':13})
 table2.insert({'name':'Generic INC', 'address':'Generic City, Boring Street 42'})
 ```
+## `__iter__`
+This method can be used to get an iterator that iterates over each row in the table.   
+**In general, you shouldn't use this method. (See examples)**
+### Returns
+A `list_iterator`-object.
+### Examples
+```python
+# Import ScautDB
+import ScautDB
+
+# Get a database
+db = ScautDB.Database('MyDB.db')
+
+# Create a table
+table = db.create_table('people', [('name', 'TEXT'), ('age', 'INTEGER', 0)])
+
+# Add some rows
+table.insert({'name':'Albert', 'age':13})
+table.insert({'name':'Joran', 'age':13})
+
+# RECOMMENDED: Leaving the __iter__-method out
+# Print the names of all people in the table
+for row in table:
+    print(row['name'])
+
+# Print a list containing all names in the table
+print([row['name'] for row in table])
+
+# NOT RECOMMENDED: Leaving the __iter__-method in
+# Print the names of all people in the table
+for row in table.__iter__():
+    print(row['name'])
+
+# Print a list containing all names in the table
+print([row['name'] for row in table.__iter__()])
+```
