@@ -119,3 +119,22 @@ print(table[1]['name'])
 # Print the name of the person we just added
 print(table.__getitem__(1)['name'])
 ```
+## `__eq__`
+Checks if the table is equal to another object.   
+**In general, you should use the `==`-operator. (See examples)**
+### Arguments
+#### `other`
+The object to compare to the table, may be any type.
+### Returns
+A boolean value, `True` if the table is equal to the provided object, otherwise `False`.
+### Examples
+```python
+# Import ScautDB
+import ScautDB
+
+# Get a database
+db = ScautDB.Database('MyDB.db')
+
+# Create two tables
+people_table = db.create_table('people', [('name', 'TEXT'), ('age', 'INTEGER', 0)])
+companies_table = db.create_table('companies', [('name', 'TEXT'), ('address', 'TEXT', 'Nowhere, void street, -1')])
