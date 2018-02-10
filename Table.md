@@ -137,4 +137,13 @@ db = ScautDB.Database('MyDB.db')
 
 # Create two tables
 people_table = db.create_table('people', [('name', 'TEXT'), ('age', 'INTEGER', 0)])
-companies_table = db.create_table('companies', [('name', 'TEXT'), ('address', 'TEXT', 'Nowhere, void street, -1')])
+company_table = db.create_table('companies', [('name', 'TEXT'), ('address', 'TEXT', 'Nowhere, void street, -1')])
+
+# RECOMMENDED: Using the ==-operator
+print(people_table == people_table) # Should print True
+print(people_table == company_table) # Should print False
+
+# NOT RECOMMENDED: Using the __eq__-method
+print(people_table.__eq__(people_table) # Should print True
+print(people_table.__eq__(company_table) # Should print False
+```
