@@ -218,3 +218,23 @@ table = db.create_table('people', [('name', 'TEXT'), ('age', 'INTEGER', 0)])
 # Print a list containing the name of each column
 print(table.columns) # Should print: ['name', 'age']
 ```
+## `rows`
+A read-only `list`-object containing all rows in the table.
+### Examples
+```python
+# Import ScautDB
+import ScautDB
+
+# Get a database
+db = ScautDB.Database('MyDB.db')
+
+# Create a table
+table = db.create_table('people', [('name', 'TEXT'), ('age', 'INTEGER', 0)])
+
+# Add some rows
+table.insert({'name':'Albert', 'age':13})
+table.insert({'name':'Joran', 'age':13})
+
+# Print a list containing these rows
+print(table.rows)
+```
