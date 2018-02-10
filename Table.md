@@ -201,3 +201,20 @@ row = db['companies'].insert({'name':'Generic INC.'})
 print(row['name']) # Should print: Generic INC.
 print(row['address']) # Should print: Nowhere, Void street -1
 ```
+# Properties
+## `columns`
+A read-only `list`-object containing strings that correspond to the name of each column in the table.
+### Examples
+```python
+# Import ScautDB
+import ScautDB
+
+# Get a database
+db = ScautDB.Database('MyDB.db')
+
+# Create a table
+table = db.create_table('people', [('name', 'TEXT'), ('age', 'INTEGER', 0)])
+
+# Print a list containing the name of each column
+print(table.columns) # Should print: ['name', 'age']
+```
